@@ -146,3 +146,39 @@ Docker Compose mounts the host's `data/` directory into the container. This allo
 ## 12. Conclusion
 
 MarketHub demonstrates a working multi-tenant SaaS application with API authentication, tenant isolation, subscription-based usage limits, container deployment, and persistent storage.
+
+## 13. Practical Works 7–8 – Database Backup and Recovery
+
+This practical extends MarketHub with a database backup and recovery process.
+
+### Work completed
+
+- Created a SQLite database backup.
+- Verified backup integrity using SQLite PRAGMA integrity_check.
+- Compared SHA-256 checksums.
+- Simulated database data loss.
+- Restored the database from the backup.
+- Verified recovered data through the FastAPI application.
+
+### Backup and restore scripts
+
+Create a backup:
+
+    ./scripts/backup.sh
+
+Restore a backup:
+
+    ./scripts/restore.sh ~/markethub-backups/markethub-backup.db
+
+The restore script verifies the backup, preserves the existing database, restores the selected backup, and restarts the application.
+
+### Experimental results
+
+- Backup contained 18 campaigns across three tenants.
+- Original five test campaigns were recovered.
+- SQLite integrity check: Passed.
+- SHA-256 comparison: Matched.
+- Measured RPO window: 40 minutes 8 seconds.
+- Measured RTO: 10 minutes 28 seconds.
+
+The detailed practical report, including experimental evidence and screenshots, will be provided separately.

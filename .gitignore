@@ -4,3 +4,16 @@ __pycache__/
 data/*.db
 .env
 
+
+# Database and backup files
+data/*.db
+data/*.db-*
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.db-wal
+*.db-shm
+
+# Environment and Python files
+.env.*
+venv/
